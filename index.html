@@ -182,82 +182,6 @@ nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width
 </head>
 <body>
 <!-- 비번 게이트 -->
-<div id="gate">
-  <div class="gate-box">
-    <div class="gate-icon">🗺️</div>
-    <h2>오사카 가족여행</h2>
-    <p>시작 비밀번호 4자리를 입력하세요</p>
-    <input id="pinInput" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••">
-    <button id="pinGo">입장 →</button>
-    <div id="pinErr"></div>
-  </div>
-</div>
-<style>
-#gate{position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,#533483,#1a1a2e);
-  display:flex;align-items:center;justify-content:center;padding:24px}
-#gate.hide{display:none}
-.gate-box{text-align:center;color:#fff;max-width:320px;width:100%}
-.gate-icon{font-size:3rem;margin-bottom:10px}
-.gate-box h2{font-size:1.25rem;margin-bottom:6px}
-.gate-box p{font-size:.78rem;opacity:.75;margin-bottom:18px}
-#pinInput{width:100%;padding:14px;border-radius:12px;border:2px solid rgba(255,255,255,.25);
-  background:rgba(255,255,255,.12);color:#fff;font-size:1.4rem;text-align:center;letter-spacing:.6em;
-  outline:none;font-family:inherit}
-#pinInput::placeholder{letter-spacing:.6em;opacity:.4}
-#pinInput:focus{border-color:#FF6B81}
-#pinGo{width:100%;margin-top:12px;padding:13px;border-radius:12px;background:#E94560;color:#fff;
-  font-weight:700;font-size:.9rem;font-family:inherit}
-#pinGo:active{transform:scale(.97)}
-#pinErr{font-size:.72rem;color:#FF6B81;margin-top:10px;min-height:1em}
-</style>
-<script>
-(function(){
-  var SALT = 'osaka-trip-2026';
-  var HASH = '8d7fdfc5f0b735a3ba9aacd3949cd2c4f513d41235bbad839977f4ee205770ca';
-  function b64ToBuf(b64){
-    var bin = atob(b64); var u8 = new Uint8Array(bin.length);
-    for(var i=0;i<bin.length;i++) u8[i] = bin.charCodeAt(i);
-    return u8;
-  }
-  async function deriveKey(pin){
-    var km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveKey']);
-    return crypto.subtle.deriveKey({name:'PBKDF2', salt: b64ToBuf(ENC_SALT), iterations: 100000, hash: 'SHA-256'}, km, {name:'AES-GCM', length: 256}, false, ['decrypt']);
-  }
-  async function unlock(pin){
-    try{
-      var key = await deriveKey(pin);
-      var pt = await crypto.subtle.decrypt({name:'AES-GCM', iv: b64ToBuf(ENC_IV)}, key, b64ToBuf(ENC_DATA));
-      var code = new TextDecoder().decode(pt);
-      // 복호화된 data.js 코드 평가 → TRIP_DATA 전역 설정
-      (0, eval)(code + '; globalThis.TRIP_DATA = TRIP_DATA;');
-      document.getElementById('gate').classList.add('hide');
-      try{ sessionStorage.setItem('osaka_unlock', pin); }catch(e){}
-      startApp();
-    }catch(e){
-      document.getElementById('pinErr').textContent = '비밀번호가 틀렸습니다';
-      document.getElementById('pinInput').value = '';
-      document.getElementById('pinInput').focus();
-    }
-  }
-  function tryPin(){
-    var v = document.getElementById('pinInput').value;
-    if(v.length !== 4){ return; }
-    unlock(v);
-  }
-  // 세션 재진입: PIN으로 복호화해야 하므로 PIN을 sessionStorage에 보관(탭 세션만)
-  var saved = null;
-  try{ saved = sessionStorage.getItem('osaka_unlock'); }catch(e){}
-  if(saved){ unlock(saved); }
-
-  document.getElementById('pinGo').addEventListener('click', tryPin);
-  document.getElementById('pinInput').addEventListener('keydown', function(e){ if(e.key==='Enter') tryPin(); });
-  document.getElementById('pinInput').addEventListener('input', function(){
-    document.getElementById('pinErr').textContent = '';
-    if(this.value.length === 4) setTimeout(tryPin, 150);
-  });
-  setTimeout(function(){ document.getElementById('pinInput').focus(); }, 100);
-}
-</script>
 
 <header>
   <h1>🗺️ 오사카 가족여행</h1>
@@ -347,6 +271,80 @@ nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width
 <div class="toast" id="toast"></div>
 
 <script src="data.enc.js"></script>
+<div id="gate">
+  <div class="gate-box">
+    <div class="gate-icon">🗺️</div>
+    <h2>오사카 가족여행</h2>
+    <p>시작 비밀번호 4자리를 입력하세요</p>
+    <input id="pinInput" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••">
+    <button id="pinGo">입장 →</button>
+    <div id="pinErr"></div>
+  </div>
+</div>
+<style>
+#gate{position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,#533483,#1a1a2e);
+  display:flex;align-items:center;justify-content:center;padding:24px}
+#gate.hide{display:none!important}
+.gate-box{text-align:center;color:#fff;max-width:320px;width:100%}
+.gate-icon{font-size:3rem;margin-bottom:10px}
+.gate-box h2{font-size:1.25rem;margin-bottom:6px}
+.gate-box p{font-size:.78rem;opacity:.75;margin-bottom:18px}
+#pinInput{width:100%;padding:14px;border-radius:12px;border:2px solid rgba(255,255,255,.25);
+  background:rgba(255,255,255,.12);color:#fff;font-size:1.4rem;text-align:center;letter-spacing:.6em;
+  outline:none;font-family:inherit}
+#pinInput::placeholder{letter-spacing:.6em;opacity:.4}
+#pinInput:focus{border-color:#FF6B81}
+#pinGo{width:100%;margin-top:12px;padding:13px;border-radius:12px;background:#E94560;color:#fff;
+  font-weight:700;font-size:.9rem;font-family:inherit}
+#pinGo:active{transform:scale(.97)}
+#pinErr{font-size:.72rem;color:#FF6B81;margin-top:10px;min-height:1em}
+</style>
+<script>
+(function(){
+  function b64ToBuf(b64){
+    var bin = atob(b64); var u8 = new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) u8[i] = bin.charCodeAt(i);
+    return u8;
+  }
+  async function deriveKey(pin){
+    var km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({name:'PBKDF2', salt: b64ToBuf(ENC_SALT), iterations: 100000, hash: 'SHA-256'}, km, {name:'AES-GCM', length: 256}, false, ['decrypt']);
+  }
+  async function unlock(pin){
+    try{
+      var key = await deriveKey(pin);
+      var pt = await crypto.subtle.decrypt({name:'AES-GCM', iv: b64ToBuf(ENC_IV)}, key, b64ToBuf(ENC_DATA));
+      var code = new TextDecoder().decode(pt);
+      (0, eval)(code + '; globalThis.TRIP_DATA = TRIP_DATA;');
+      document.getElementById('gate').classList.add('hide');
+      try{ sessionStorage.setItem('osaka_unlock', pin); }catch(e){}
+      if(typeof startApp === 'function'){ startApp(); }
+    }catch(e){
+      document.getElementById('pinErr').textContent = '비밀번호가 틀렸습니다';
+      document.getElementById('pinInput').value = '';
+      document.getElementById('pinInput').focus();
+    }
+  }
+  function tryPin(){
+    var v = document.getElementById('pinInput').value;
+    if(v.length !== 4){ return; }
+    unlock(v);
+  }
+  var saved = null;
+  try{ saved = sessionStorage.getItem('osaka_unlock'); }catch(e){}
+  if(saved){ unlock(saved); }
+  document.addEventListener('DOMContentLoaded', function(){
+    document.getElementById('pinGo').addEventListener('click', tryPin);
+    document.getElementById('pinInput').addEventListener('keydown', function(e){ if(e.key==='Enter') tryPin(); });
+    document.getElementById('pinInput').addEventListener('input', function(){
+      document.getElementById('pinErr').textContent = '';
+      if(this.value.length === 4) setTimeout(tryPin, 200);
+    });
+    document.getElementById('pinInput').focus();
+  });
+})();
+</script>
+
 <script>
 function startApp(){
 'use strict';
