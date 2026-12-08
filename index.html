@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="오사카여행">
+<meta name="theme-color" content="#1a1a2e">
+<meta name="description" content="오사카 가족여행 6박7일 — 일정·지도·쇼핑·사진스팟">
+<title>오사카 가족여행 6박7일</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%97%BE%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23e94560'/%3E%3Ctext x='50' y='62' font-size='52' text-anchor='middle' fill='white'%3E%F0%9F%97%BE%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#F6F7FB; --surface:#FFFFFF; --raised:#EEF2F8; --text:#182033; --muted:#536178;
+  --accent:#E94560; --accent2:#533483; --ok:#10B981; --warn:#F59E0B; --line:#E2E8F0;
+  --chip:#F1F5F9; --shadow:0 1px 3px rgba(24,32,51,.08),0 4px 12px rgba(24,32,51,.06);
+  --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
+}
+@media(prefers-color-scheme:dark){
+  :root{--bg:#101827;--surface:#192438;--raised:#223149;--text:#F1F5F9;--muted:#B7C4D8;
+    --accent:#FF6B81;--accent2:#9F7AEA;--ok:#34D399;--warn:#FBBF24;--line:#2D3B54;--chip:#223149;
+    --shadow:0 1px 3px rgba(0,0,0,.3),0 4px 12px rgba(0,0,0,.2);}
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:16px}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR','Malgun Gothic',sans-serif;
+  background:var(--bg);color:var(--text);padding-bottom:calc(72px + var(--safe-b));-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+button{font-family:inherit;border:none;background:none;cursor:pointer;color:inherit}
+
+/* 헤더 */
+header{position:sticky;top:0;z-index:50;background:linear-gradient(135deg,var(--accent2),var(--accent));
+  color:#fff;padding:calc(12px + var(--safe-t)) 16px 12px;box-shadow:var(--shadow)}
+header h1{font-size:1.05rem;font-weight:700;display:flex;align-items:center;gap:8px}
+header .sub{font-size:.72rem;opacity:.85;margin-top:2px}
+.tripinfo{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tripinfo span{background:rgba(255,255,255,.18);padding:3px 8px;border-radius:20px;font-size:.68rem;font-weight:500}
+
+/* 일자 칩 */
+.daybar{position:sticky;top:0;z-index:40;background:var(--surface);display:flex;gap:6px;
+  overflow-x:auto;padding:10px 12px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.daybar::-webkit-scrollbar{display:none}
+.daychip{flex:0 0 auto;padding:7px 13px;border-radius:24px;background:var(--chip);font-size:.8rem;
+  font-weight:600;color:var(--muted);transition:all .15s}
+.daychip.on{background:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(233,69,96,.4)}
+.daychip small{display:block;font-size:.6rem;font-weight:400;opacity:.8}
+
+/* 섹션 */
+.wrap{padding:14px 14px 20px}
+.card{background:var(--surface);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.card h2{font-size:.95rem;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.card h2 .n{background:var(--accent);color:#fff;border-radius:8px;min-width:22px;height:22px;
+  display:inline-flex;align-items:center;justify-content:center;font-size:.75rem}
+.key3{background:var(--raised);border-radius:10px;padding:10px 12px;font-size:.78rem;line-height:1.55;color:var(--muted);margin-bottom:12px}
+.key3 b{color:var(--text)}
+
+/* 타임라인 */
+.tl{position:relative;padding-left:52px}
+.tl::before{content:'';position:absolute;left:20px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.item{position:relative;margin-bottom:10px}
+.item .dot{position:absolute;left:-38px;top:12px;width:12px;height:12px;border-radius:50%;
+  background:var(--surface);border:3px solid var(--accent)}
+.item.done .dot{background:var(--ok);border-color:var(--ok)}
+.item .t{font-size:.72rem;font-weight:700;color:var(--accent);margin-bottom:4px;display:flex;gap:8px;align-items:baseline}
+.item .t .chk{font-size:1rem}
+.itcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 12px;box-shadow:var(--shadow)}
+.item.done .itcard{opacity:.55}
+.itcard .pl{font-size:.85rem;font-weight:650;line-height:1.4}
+.itcard .pl .tag{display:inline-block;background:var(--raised);color:var(--muted);border-radius:6px;
+  padding:1px 6px;font-size:.62rem;margin-left:6px;vertical-align:2px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:.7rem;color:var(--muted)}
+.meta div{display:flex;gap:3px;align-items:center}
+.meta svg{width:12px;height:12px;stroke:var(--muted);fill:none;stroke-width:2;flex:0 0 auto}
+.note{font-size:.7rem;color:var(--muted);line-height:1.5;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+.note.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.acts{display:flex;gap:6px;margin-top:9px}
+.btn{flex:1;padding:8px 6px;border-radius:10px;font-size:.72rem;font-weight:600;text-align:center;display:flex;
+  align-items:center;justify-content:center;gap:5px;transition:transform .1s}
+.btn:active{transform:scale(.96)}
+.btn.nav{background:var(--accent);color:#fff}
+.btn.sub{background:var(--raised);color:var(--text)}
+.btn.del{background:transparent;color:var(--muted);flex:0 0 auto;padding:8px 10px}
+.btn.exp{background:var(--raised);color:var(--muted);flex:0 0 auto}
+.btn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.2}
+
+/* 편집 폼 */
+#editSheet{position:fixed;left:0;right:0;bottom:-100%;background:var(--surface);z-index:90;
+  border-radius:20px 20px 0 0;padding:18px 16px calc(20px + var(--safe-b));transition:bottom .25s;box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+#editSheet.open{bottom:0}
+#editSheet h3{font-size:.95rem;margin-bottom:12px}
+.fld{margin-bottom:11px}
+.fld label{font-size:.72rem;font-weight:600;color:var(--muted);display:block;margin-bottom:4px}
+.fld input,.fld select,.fld textarea{width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);
+  background:var(--bg);color:var(--text);font-size:.85rem;font-family:inherit}
+.fld textarea{height:64px;resize:none}
+.formacts{display:flex;gap:8px;margin-top:14px}
+.formacts .btn{padding:11px}
+
+/* 하단탭 */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--surface);
+  border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + var(--safe-b))}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 2px;
+  font-size:.62rem;font-weight:600;color:var(--muted);border-radius:10px}
+nav button.on{color:var(--accent)}
+nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+
+/* 탭 컨텐츠 */
+.tab{display:none}
+.tab.on{display:block}
+
+/* 유튜브 */
+.yt{margin-bottom:12px}
+.yt .thumb{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:var(--raised);display:block}
+.yt .thumb img{width:100%;height:100%;object-fit:cover}
+.yt .thumb .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.yt .thumb .play::after{content:'▶';font-size:1.6rem;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.5);
+  background:rgba(233,69,96,.9);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding-left:4px}
+.yt .cap{font-size:.75rem;margin-top:6px;line-height:1.4}
+.yt .cap b{display:block;font-size:.78rem}
+
+/* 지도 */
+.mapframe{border-radius:14px;overflow:hidden;border:1px solid var(--line);margin-bottom:12px;background:var(--raised)}
+.mapframe iframe{width:100%;height:300px;border:0;display:block}
+.maplist .row{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.maplist .row:last-child{border:0}
+.maplist .num{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:.72rem;
+  font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.maplist .nm{flex:1;font-size:.8rem;font-weight:600}
+.maplist .nm small{display:block;font-size:.65rem;color:var(--muted);font-weight:400}
+.maplist a{flex:0 0 auto;padding:6px 10px;background:var(--raised);border-radius:8px;font-size:.68rem;font-weight:600}
+
+/* 탐색 카테고리 */
+.cats{display:flex;gap:6px;overflow-x:auto;padding:10px 0;margin-bottom:6px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:0 0 auto;padding:7px 14px;border-radius:20px;background:var(--chip);font-size:.75rem;font-weight:600;color:var(--muted)}
+.cat.on{background:var(--accent);color:#fff}
+.poi-card{background:var(--surface);border-radius:14px;padding:13px;margin-bottom:10px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.poi-card .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.poi-card h3{font-size:.85rem;line-height:1.35}
+.poi-card .badge{flex:0 0 auto;font-size:.6rem;font-weight:700;padding:3px 8px;border-radius:12px;background:var(--raised);color:var(--muted)}
+.poi-card .info{font-size:.72rem;color:var(--muted);margin-top:5px;line-height:1.5}
+.poi-card .btns{display:flex;gap:6px;margin-top:9px}
+.spot-card{border-left:3px solid var(--accent)}
+
+/* 예약 */
+.res-item{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}
+.res-item:last-child{border:0}
+.res-item .mark{width:22px;height:22px;border-radius:7px;border:2px solid var(--line);flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--ok);margin-top:2px}
+.res-item.ok .mark{background:var(--ok);border-color:var(--ok);color:#fff}
+.res-item .bd{flex:1}
+.res-item .bd h4{font-size:.8rem;font-weight:650;line-height:1.35}
+.res-item .bd .st{font-size:.62rem;font-weight:700;margin-top:3px}
+.res-item.ok .st{color:var(--ok)}
+.res-item .bd .det{font-size:.68rem;color:var(--muted);margin-top:4px;line-height:1.5}
+.res-item .bd .det b{color:var(--text)}
+
+/* 하단 시트용 오버레이 */
+#ovl{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:85;opacity:0;pointer-events:none;transition:opacity .2s}
+#ovl.show{opacity:1;pointer-events:auto}
+
+/* 설정/정보 */
+.kv{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:.78rem}
+.kv:last-child{border:0}
+.kv b{color:var(--muted);font-weight:500}
+.todo li{font-size:.76rem;padding:6px 0 6px 22px;position:relative;list-style:none;line-height:1.45;color:var(--muted)}
+.todo li::before{content:'⬜';position:absolute;left:0}
+
+.toast{position:fixed;bottom:calc(84px + var(--safe-b));left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--text);color:var(--bg);padding:9px 18px;border-radius:24px;font-size:.75rem;font-weight:600;
+  opacity:0;transition:all .25s;z-index:120;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(min-width:768px){
+  body{max-width:520px;margin:0 auto;box-shadow:0 0 40px rgba(0,0,0,.1)}
+  nav{max-width:520px;left:50%;transform:translateX(-50%)}
+  header{max-width:520px;margin:0 auto}
+}
+</style>
+</head>
+<body>
+<!-- 비번 게이트 -->
+<div id="gate">
+  <div class="gate-box">
+    <div class="gate-icon">🗺️</div>
+    <h2>오사카 가족여행</h2>
+    <p>시작 비밀번호 4자리를 입력하세요</p>
+    <input id="pinInput" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••">
+    <button id="pinGo">입장 →</button>
+    <div id="pinErr"></div>
+  </div>
+</div>
+<style>
+#gate{position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,#533483,#1a1a2e);
+  display:flex;align-items:center;justify-content:center;padding:24px}
+#gate.hide{display:none}
+.gate-box{text-align:center;color:#fff;max-width:320px;width:100%}
+.gate-icon{font-size:3rem;margin-bottom:10px}
+.gate-box h2{font-size:1.25rem;margin-bottom:6px}
+.gate-box p{font-size:.78rem;opacity:.75;margin-bottom:18px}
+#pinInput{width:100%;padding:14px;border-radius:12px;border:2px solid rgba(255,255,255,.25);
+  background:rgba(255,255,255,.12);color:#fff;font-size:1.4rem;text-align:center;letter-spacing:.6em;
+  outline:none;font-family:inherit}
+#pinInput::placeholder{letter-spacing:.6em;opacity:.4}
+#pinInput:focus{border-color:#FF6B81}
+#pinGo{width:100%;margin-top:12px;padding:13px;border-radius:12px;background:#E94560;color:#fff;
+  font-weight:700;font-size:.9rem;font-family:inherit}
+#pinGo:active{transform:scale(.97)}
+#pinErr{font-size:.72rem;color:#FF6B81;margin-top:10px;min-height:1em}
+</style>
+<script>
+(function(){
+  var SALT = 'osaka-trip-2026';
+  var HASH = '8d7fdfc5f0b735a3ba9aacd3949cd2c4f513d41235bbad839977f4ee205770ca';
+  function b64ToBuf(b64){
+    var bin = atob(b64); var u8 = new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) u8[i] = bin.charCodeAt(i);
+    return u8;
+  }
+  async function deriveKey(pin){
+    var km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({name:'PBKDF2', salt: b64ToBuf(ENC_SALT), iterations: 100000, hash: 'SHA-256'}, km, {name:'AES-GCM', length: 256}, false, ['decrypt']);
+  }
+  async function unlock(pin){
+    try{
+      var key = await deriveKey(pin);
+      var pt = await crypto.subtle.decrypt({name:'AES-GCM', iv: b64ToBuf(ENC_IV)}, key, b64ToBuf(ENC_DATA));
+      var code = new TextDecoder().decode(pt);
+      // 복호화된 data.js 코드 평가 → TRIP_DATA 전역 설정
+      (0, eval)(code + '; globalThis.TRIP_DATA = TRIP_DATA;');
+      document.getElementById('gate').classList.add('hide');
+      try{ sessionStorage.setItem('osaka_unlock', pin); }catch(e){}
+      startApp();
+    }catch(e){
+      document.getElementById('pinErr').textContent = '비밀번호가 틀렸습니다';
+      document.getElementById('pinInput').value = '';
+      document.getElementById('pinInput').focus();
+    }
+  }
+  function tryPin(){
+    var v = document.getElementById('pinInput').value;
+    if(v.length !== 4){ return; }
+    unlock(v);
+  }
+  // 세션 재진입: PIN으로 복호화해야 하므로 PIN을 sessionStorage에 보관(탭 세션만)
+  var saved = null;
+  try{ saved = sessionStorage.getItem('osaka_unlock'); }catch(e){}
+  if(saved){ unlock(saved); }
+
+  document.getElementById('pinGo').addEventListener('click', tryPin);
+  document.getElementById('pinInput').addEventListener('keydown', function(e){ if(e.key==='Enter') tryPin(); });
+  document.getElementById('pinInput').addEventListener('input', function(){
+    document.getElementById('pinErr').textContent = '';
+    if(this.value.length === 4) setTimeout(tryPin, 150);
+  });
+  setTimeout(function(){ document.getElementById('pinInput').focus(); }, 100);
+}
+</script>
+
+<header>
+  <h1>🗺️ 오사카 가족여행</h1>
+  <div class="sub" id="hsub"></div>
+  <div class="tripinfo" id="hchips"></div>
+</header>
+
+<main class="wrap">
+  <!-- 일정 탭 -->
+  <section class="tab" id="tab-sche">
+    <div class="daybar" id="daybar"></div>
+    <div id="dayhead"></div>
+    <div id="timeline"></div>
+    <div id="ytday"></div>
+    <button class="btn sub" id="addItem" style="width:100%;margin-top:4px">＋ 일정 추가</button>
+    <button class="btn sub" id="restoreItem" style="width:100%;margin-top:8px;display:none">↺ 제거한 일정 전체 복원</button>
+  </section>
+
+  <!-- 지도 탭 -->
+  <section class="tab" id="tab-map">
+    <div class="daybar" id="daybar2"></div>
+    <div class="mapframe" id="mapframe"></div>
+    <div class="card"><h2>📍 일동선 순서</h2><div class="maplist" id="maplist"></div></div>
+    <div class="card" style="font-size:.7rem;color:var(--muted);line-height:1.6">
+      지도는 온라인일 때만 표시됩니다(오프라인은 목록+길찾기 사용).<br>
+      마커 번호 = 일정 순서 · 전체 동선은 <a id="routeAll" href="#">구글 지도에서 열기</a>
+    </div>
+  </section>
+
+  <!-- 탐색 탭 -->
+  <section class="tab" id="tab-exp">
+    <div class="cats" id="cats"></div>
+    <div id="explist"></div>
+  </section>
+
+  <!-- 예약 탭 -->
+  <section class="tab" id="tab-res">
+    <div class="card"><h2>📋 예약·확인 체크리스트</h2>
+      <div style="font-size:.7rem;color:var(--muted);margin-bottom:6px">항목을 탭하면 체크 상태가 저장됩니다</div>
+      <div id="reslist"></div>
+    </div>
+  </section>
+
+  <!-- 정보 탭 -->
+  <section class="tab" id="tab-info">
+    <div class="card"><h2>✈️ 여행 정보</h2><div id="tripkv"></div></div>
+    <div class="card"><h2>🏠 숙소</h2><div id="homeinfo"></div>
+      <div class="btns" style="display:flex;gap:6px;margin-top:9px">
+        <a class="btn nav" id="homeNav" href="#">길찾기</a>
+      </div>
+    </div>
+    <div class="card"><h2>⏰ 마감 세일</h2><div id="salelist"></div></div>
+    <div class="card"><h2>✅ 출발 전 할 일</h2><ul class="todo" id="todolist"></ul></div>
+    <div class="card"><h2>📱 앱 설치</h2>
+      <div style="font-size:.74rem;color:var(--muted);line-height:1.7">
+        <b style="color:var(--text)">iPhone</b>: 공유 버튼 → <b>홈 화면에 추가</b><br>
+        <b style="color:var(--text)">Android</b>: 메뉴 ⋮ → <b>앱 설치</b> / <b>홈 화면에 추가</b><br><br>
+        설치하면 오프라인에서도 일정·체크리스트 열람 가능(지도 제외).
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 편집 시트 -->
+<div id="ovl"></div>
+<div id="editSheet">
+  <h3 id="editTitle">일정 추가</h3>
+  <div class="fld"><label>날짜</label><select id="fDay"></select></div>
+  <div class="fld"><label>시간</label><input id="fTime" type="time" value="12:00"></div>
+  <div class="fld"><label>장소</label><input id="fPlace" type="text" placeholder="장소명"></div>
+  <div class="fld"><label>이동 (수단·소요)</label><input id="fMove" type="text" placeholder="예: 지하철 5분"></div>
+  <div class="fld"><label>비용 (3인)</label><input id="fCost" type="text" placeholder="예: ¥1,710"></div>
+  <div class="fld"><label>메모</label><textarea id="fNote" placeholder="주의사항·챙길 것 등"></textarea></div>
+  <div class="formacts">
+    <button class="btn sub" id="editCancel">취소</button>
+    <button class="btn nav" id="editSave" style="flex:2">저장</button>
+  </div>
+</div>
+
+<nav id="nav">
+  <button data-tab="sche" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>일정</button>
+  <button data-tab="map"><svg viewBox="0 0 24 24"><polygon points="1 6 8 3 16 6 23 3 23 18 16 21 8 18 1 21"/><line x1="8" y1="3" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="21"/></svg>지도</button>
+  <button data-tab="exp"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16"/></svg>탐색</button>
+  <button data-tab="res"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>예약</button>
+  <button data-tab="info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>정보</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script src="data.enc.js"></script>
+<script>
+function startApp(){
+'use strict';
+var D = TRIP_DATA;
+var LS = 'osaka_trip_v1';
+// 로컬 편집 레이어 로드
+var edits = {removed:{},added:{},done:{},reschk:{}};
+try{ var s = localStorage.getItem(LS); if(s) edits = JSON.parse(s); }catch(e){}
+function save(){ try{ localStorage.setItem(LS, JSON.stringify(edits)); }catch(e){} }
+
+// ---------- 유틸 ----------
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function dirUrl(lat,lng){ return 'https://www.google.com/maps/dir/?api=1&destination='+lat+','+lng+'&travelmode=transit'; }
+function pinUrl(lat,lng){ return 'https://www.google.com/maps/search/?api=1&query='+lat+','+lng; }
+function toast(msg){ var t=$('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(function(){t.classList.remove('show')},1800); }
+
+var curDay = 'D1';
+var DAYNAME = {D1:'12/13 일',D2:'12/14 월',D3:'12/15 화',D4:'12/16 수',D5:'12/17 목',D6:'12/18 금',D7:'12/19 토'};
+
+// ---------- 헤더 ----------
+$('hsub').textContent = D.trip.period + ' · ' + D.trip.family;
+$('hchips').innerHTML = '<span>✈️ 7C1351</span><span>🏠 하나조노초</span><span>'+esc(D.trip.budget.split('(')[0])+'</span><span>¥100=₩818</span>';
+$('tripkv').innerHTML = [
+  ['여행기간', D.trip.period],['인원', D.trip.family],['가는편', D.trip.flightIn],['오는편', D.trip.flightOut],
+  ['베이스', D.trip.base],['지하철', D.trip.metro],['예산', D.trip.budget],['환율', D.trip.rate]
+].map(function(r){return '<div class="kv"><b>'+esc(r[0])+'</b><span style="text-align:right;max-width:60%">'+esc(r[1])+'</span></div>'}).join('');
+$('homeinfo').innerHTML = '<div style="font-size:.78rem;line-height:1.7;color:var(--muted)">'+
+  '하나조노초 에어비앤비 A7405 · 예약코드 <b style="color:var(--text)">HMECPF5PTH</b><br>'+
+  '체크인 12/13 16:00 · 체크아웃 12/19 10:00 엄수<br>하나조노초역 도보 4분 · 난바 2정거장(¥190)</div>';
+$('homeNav').href = dirUrl(D.trip.home.lat, D.trip.home.lng);
+$('todolist').innerHTML = D.trip.todo.map(function(t){return '<li>'+esc(t)+'</li>'}).join('');
+
+// ---------- 탭 전환 ----------
+var tabs = document.querySelectorAll('nav button');
+tabs.forEach(function(b){
+  b.addEventListener('click', function(){
+    tabs.forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on');
+    ['sche','map','exp','res','info'].forEach(function(t){$('tab-'+t).classList.toggle('on', t===b.dataset.tab)});
+    if(b.dataset.tab==='map') renderMap();
+  });
+});
+
+// ---------- 일정 탭 ----------
+function dayItems(d){
+  var base = (d.items||[]).filter(function(it){return !edits.removed[d.id+'|'+it.t+'|'+it.place]});
+  var add = edits.added[d.id]||[];
+  var all = base.concat(add);
+  all.sort(function(a,b){ return (a.t||'').localeCompare(b.t||''); });
+  return all;
+}
+function renderDaybar(bar, fn){
+  bar.innerHTML = D.days.map(function(d){
+    return '<button class="daychip'+(curDay===d.id?' on':'')+'" data-d="'+d.id+'">'+d.id+'<small>'+esc(DAYNAME[d.id])+'</small></button>';
+  }).join('');
+  bar.querySelectorAll('.daychip').forEach(function(c){
+    c.addEventListener('click', function(){ fn(c.dataset.d); });
+  });
+}
+function renderSche(){
+  renderDaybar($('daybar'), function(d){ curDay=d; renderSche(); });
+  var d = D.days.filter(function(x){return x.id===curDay})[0];
+  $('dayhead').innerHTML =
+    '<div class="card"><h2><span class="n">'+curDay+'</span> '+esc(d.title)+'</h2>'+
+    (d.key3?'<div class="key3">'+esc(d.key3)+'</div>':'')+
+    '<div style="font-size:.7rem;color:var(--muted)">총 <b style="color:var(--accent)">'+dayItems(d).length+'</b>개 일정 · '+esc(DAYNAME[curDay])+'</div></div>';
+  // 타임라인
+  var items = dayItems(d);
+  var html = '<div class="card"><div class="tl">';
+  items.forEach(function(it, i){
+    var key = d.id+'|'+it.t+'|'+it.place;
+    var done = edits.done[key];
+    var coord = it.lat ? ' <a href="'+dirUrl(it.lat,it.lng)+'" class="btn nav" style="display:inline-flex;padding:5px 10px;margin:0 0 0 auto">길찾기</a>' : '';
+    html += '<div class="item'+(done?' done':'')+'">'
+      + '<div class="dot"></div>'
+      + '<div class="t"><span>'+(it.t||'')+'</span><span class="chk" data-k="'+esc(key)+'" style="cursor:pointer">'+(done?'✅':'⬜')+'</span></div>'
+      + '<div class="itcard">'
+      + '<div class="pl">'+esc(it.place)+(it.added?'<span class="tag" style="background:var(--accent);color:#fff">추가</span>':'')+'</div>'
+      + '<div class="meta">'
+      + (it.move&&it.move!=='—'?'<div><svg viewBox="0 0 24 24"><circle cx="6" cy="17" r="2"/><circle cx="18" cy="17" r="2"/><path d="M8 17h8M6 17l2-8h7l3 4"/></svg>'+esc(it.move)+'</div>':'')
+      + (it.cost&&it.cost!=='—'?'<div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c0-1.4-1.3-2.5-3-2.5s-3 .9-3 2.2c0 3.1 6 1.7 6 4.6 0 1.3-1.3 2.2-3 2.2s-3-1.1-3-2.5"/></svg>'+esc(it.cost)+'</div>':'')
+      + '</div>'
+      + (it.note&&it.note!=='—'?'<div class="note clamp" data-exp="1" id="n'+i+'">'+esc(it.note)+'</div>':'')
+      + '<div class="acts">'
+      + (it.lat?'<a class="btn nav" href="'+dirUrl(it.lat,it.lng)+'"><svg viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>길찾기</a>':'')
+      + (it.lng?'<a class="btn sub" href="'+pinUrl(it.lat,it.lng)+'"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>지도</a>':'')
+      + (it.note&&it.note.length>90?'<button class="btn exp" data-note="n'+i+'">더보기</button>':'')
+      + '<button class="btn del" data-del="'+esc(key)+'" data-added="'+(it.added?'1':'0')+'" title="일정에서 제거">✕</button>'
+      + '</div></div></div>';
+  });
+  html += '</div></div>';
+  $('timeline').innerHTML = html;
+  // 이벤트
+  $('timeline').querySelectorAll('.chk').forEach(function(c){
+    c.addEventListener('click', function(){
+      var k = c.dataset.k;
+      edits.done[k] = !edits.done[k];
+      if(!edits.done[k]) delete edits.done[k];
+      save(); renderSche();
+    });
+  });
+  $('timeline').querySelectorAll('[data-note]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var n = $(b.dataset.note);
+      n.classList.toggle('clamp');
+      b.textContent = n.classList.contains('clamp')?'더보기':'접기';
+    });
+  });
+  $('timeline').querySelectorAll('[data-del]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var k = b.dataset.del;
+      if(b.dataset.added === '1'){
+        // 사용자가 추가한 항목: added 레이어에서 제거
+        D.days.forEach(function(d){
+          if(edits.added[d.id]){
+            edits.added[d.id] = edits.added[d.id].filter(function(x){return d.id+'|'+x.t+'|'+x.place !== k});
+            if(!edits.added[d.id].length) delete edits.added[d.id];
+          }
+        });
+      }else{
+        // 원본 항목: removed 레이어에 기록 (원본 데이터는 유지, 화면에서만 제거·재시작 유지)
+        edits.removed[k] = true;
+      }
+      save(); renderSche(); toast('일정에서 제거됨');
+    });
+  });
+  // 유튜브 (일자 매칭)
+  var yts = D.youtube.filter(function(y){ return y.use.indexOf(curDay)>=0 || (curDay==='D1' && y.use.indexOf('전체')>=0); });
+  if(curDay==='D7') yts = yts; // D7는 전체개요만
+  var yh = '';
+  if(yts.length){
+    yh = '<div class="card"><h2>🎬 참고 영상</h2>';
+    yts.forEach(function(y){
+      var img = y.vid ? 'https://i.ytimg.com/vi/'+y.vid+'/hqdefault.jpg' : '';
+      yh += '<div class="yt"><a class="thumb" href="'+esc(y.url)+'" target="_blank" rel="noopener">'
+        + (img?'<img src="'+esc(img)+'" loading="lazy" alt="">':'')
+        + '<span class="play"></span></a>'
+        + '<div class="cap"><b>'+esc(y.title)+'</b>'+esc(y.channel)+' · '+esc(y.lang)+'</div></div>';
+    });
+    yh += '</div>';
+  }
+  $('ytday').innerHTML = yh;
+  updateRestoreBtn();
+}
+
+// ---------- 지도 탭 ----------
+function renderMap(){
+  renderDaybar($('daybar2'), function(d){ curDay=d; renderMap(); });
+  var d = D.days.filter(function(x){return x.id===curDay})[0];
+  var items = dayItems(d).filter(function(it){return it.lat});
+  // 무키 임베드: 첫 POI 중심
+  var c = items.length?items[0]:{lat:34.665,lng:135.502};
+  $('mapframe').innerHTML = '<iframe loading="lazy" src="https://maps.google.com/maps?q='+c.lat+','+c.lng+'&z=14&output=embed" allowfullscreen></iframe>';
+  // 전체 동선 딥링크 (웨이포인트)
+  if(items.length>1){
+    var wp = items.slice(0,9).map(function(it){return it.lat+','+it.lng}).join('|');
+    $('routeAll').href = 'https://www.google.com/maps/dir/?api=1&destination='+items[items.length-1].lat+','+items[items.length-1].lng+'&waypoints='+encodeURIComponent(wp)+'&travelmode=transit';
+  } else if(items.length===1){
+    $('routeAll').href = dirUrl(items[0].lat, items[0].lng);
+  }
+  var h = items.map(function(it,i){
+    return '<div class="row"><span class="num">'+(i+1)+'</span><span class="nm">'+esc(it.place)+'<small>'+(it.t||'')+(it.move&&it.move!=='—'?' · '+esc(it.move):'')+'</small></span><a href="'+dirUrl(it.lat,it.lng)+'">길찾기</a></div>';
+  }).join('');
+  if(!h) h = '<div style="padding:14px;font-size:.75rem;color:var(--muted)">이 날짜에 좌표가 있는 일정이 없습니다</div>';
+  $('maplist').innerHTML = h;
+}
+
+// ---------- 탐색 탭 ----------
+var CATS = [
+  {id:'spot', name:'📷 사진스팟'},
+  {id:'shop', name:'🛍️ 쇼핑·명품'},
+  {id:'cafe', name:'☕ 카페'},
+  {id:'mall', name:'🏬 아울렛·몰'},
+  {id:'sale', name:'🏷️ 마감세일'}
+];
+var curCat = 'spot';
+$('cats').innerHTML = CATS.map(function(c){
+  return '<button class="cat'+(curCat===c.id?' on':'')+'" data-c="'+c.id+'">'+c.name+'</button>';
+}).join('');
+$('cats').querySelectorAll('.cat').forEach(function(b){
+  b.addEventListener('click', function(){
+    curCat = b.dataset.c;
+    $('cats').querySelectorAll('.cat').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on');
+    renderExp();
+  });
+});
+function poiRow(p, cls){
+  return '<div class="poi-card '+(cls||'')+'">'
+    + '<div class="hd"><h3>'+esc(p.name)+'</h3>'+(p.time||p.day?'<span class="badge">'+esc(p.day||'')+(p.time?' · '+esc(p.time.split('(')[0]):'')+'</span>':'')+'</div>'
+    + (p.point||p.feature||p.memo||p.goods?'<div class="info">'+esc(p.point||p.feature||p.memo||p.goods)+'</div>':'')
+    + ((p.hours&&p.hours!=='미확인')?'<div class="info">🕐 '+esc(p.hours)+'</div>':'')
+    + ((p.price&&p.price!=='미확인'&&p.price!=='—')?'<div class="info">💰 '+esc(p.price)+'</div>':'')
+    + (p.loc?'<div class="info">📍 '+esc(p.loc)+'</div>':'')
+    + '<div class="btns">'
+    + (p.lat?'<a class="btn nav" href="'+dirUrl(p.lat,p.lng)+'">길찾기</a><a class="btn sub" href="'+pinUrl(p.lat,p.lng)+'">지도</a>':'')
+    + '</div></div>';
+}
+function renderExp(){
+  var h = '';
+  if(curCat==='spot'){
+    h = D.spots.map(function(s){ return poiRow(s,'spot-card'); }).join('');
+    h = '<div style="font-size:.7rem;color:var(--muted);margin:0 2px 8px">12월 일몰 약 16:50 — 야경 스팟은 16:30 도착 권장</div>'+h;
+  } else if(curCat==='shop'){
+    h = D.shops.map(function(s){ s.day='D6'; return poiRow(s); }).join('');
+    // 아울렛·몰은 poi에서
+  } else if(curCat==='mall'){
+    var malls = D.poi.filter(function(p){return /아울렛|파크스|시티|EXPOCITY|루쿠아|돈키/.test(p.name)});
+    h = malls.map(function(m){ m.point=''; return poiRow(m); }).join('');
+  } else if(curCat==='cafe'){
+    h = D.cafes.map(function(c){ c.day = c.loc.indexOf('D4')>=0?'D4':(c.loc.indexOf('D3')>=0?'D3':(c.loc.indexOf('D2')>=0?'D2':'D6')); return poiRow(c); }).join('');
+  } else if(curCat==='sale'){
+    h = '<div class="card" style="font-size:.72rem;color:var(--muted);line-height:1.6;margin-bottom:10px">✔ 물어보기: <b style="color:var(--text)">タイムセールは何時からですか?</b> (타임세일 몇 시부터?)</div>';
+    h += D.timesales.map(function(s){
+      return '<div class="poi-card"><div class="hd"><h3>'+esc(s.shop.replace(/\*\*/g,''))+'</h3></div>'
+        + '<div class="info">🕐 '+esc(s.hours)+(s.sale&&s.sale!=='미확인'?' · 🔖 '+esc(s.sale):'')+'</div>'
+        + (s.loc?'<div class="info">📍 '+esc(s.loc)+'</div>':'')
+        + (s.depth&&s.depth!=='—'?'<div class="info">📉 '+esc(s.depth)+'</div>':'')
+        + '</div>';
+    }).join('');
+  }
+  $('explist').innerHTML = h;
+}
+
+// ---------- 예약 탭 ----------
+$('reslist').innerHTML = D.reservations.map(function(r,i){
+  var ok = edits.reschk[i] || /확정·결제 완료|✅/.test(r.state);
+  return '<div class="res-item'+(ok?' ok':'')+'" data-i="'+i+'">'
+    + '<span class="mark">'+(ok?'✓':'')+'</span>'
+    + '<div class="bd"><h4>'+esc(r.item)+'</h4>'
+    + '<div class="st">'+(ok?'✅ 확정/완료':'⚠️ '+esc(r.need))+'</div>'
+    + '<div class="det">'+(r.route&&r.route!=='—'?'<b>경로</b> '+esc(r.route)+'<br>':'')
+    + (r.when&&r.when!=='—'?'<b>시점</b> '+esc(r.when)+'<br>':'')
+    + (r.cancel&&r.cancel!=='—'?'<b>취소</b> '+esc(r.cancel):'')+'</div></div></div>';
+}).join('');
+$('reslist').querySelectorAll('.res-item').forEach(function(el){
+  el.addEventListener('click', function(){
+    var i = +el.dataset.i;
+    edits.reschk[i] = !edits.reschk[i];
+    if(!edits.reschk[i]) delete edits.reschk[i];
+    save();
+    var ok = edits.reschk[i] || /확정·결제 완료|✅/.test(D.reservations[i].state);
+    el.classList.toggle('ok', ok);
+    el.querySelector('.mark').textContent = ok?'✓':'';
+    el.querySelector('.st').innerHTML = ok?'✅ 확정/완료':'⚠️ '+esc(D.reservations[i].need);
+  });
+});
+
+// ---------- 일정 추가/편집 ----------
+var editing = false;
+D.days.forEach(function(d){ $('fDay').innerHTML += '<option value="'+d.id+'">'+d.id+' '+DAYNAME[d.id]+'</option>'; });
+$('fDay').value = curDay;
+$('addItem').addEventListener('click', function(){
+  editing = false;
+  $('editTitle').textContent = '일정 추가';
+  $('fDay').value = curDay;
+  $('editSheet').classList.add('open'); $('ovl').classList.add('show');
+});
+$('editCancel').addEventListener('click', closeSheet);
+$('ovl').addEventListener('click', closeSheet);
+function closeSheet(){ $('editSheet').classList.remove('open'); $('ovl').classList.remove('show'); }
+$('editSave').addEventListener('click', function(){
+  var d = $('fDay').value, t = $('fTime').value||'12:00', p = $('fPlace').value.trim();
+  if(!p){ toast('장소를 입력하세요'); return; }
+  if(!edits.added[d]) edits.added[d] = [];
+  edits.added[d].push({t:t, place:p, move:$('fMove').value.trim()||'—', cost:$('fCost').value.trim()||'—', note:$('fNote').value.trim()||'—', added:true, lat:null, lng:null});
+  save(); closeSheet();
+  curDay = d; renderSche();
+  toast(d+' 일정 추가됨');
+});
+
+// ---------- 제거 복원 ----------
+function updateRestoreBtn(){
+  var has = Object.keys(edits.removed).length > 0;
+  var btn = $('restoreItem');
+  if(btn){ btn.style.display = has ? 'block' : 'none'; }
+}
+$('restoreItem').addEventListener('click', function(){
+  // confirm 없이 즉시 복원 (모바일 UX — 취소는 재삭제로 대응)
+  edits.removed = {};
+  save(); renderSche(); toast('복원 완료');
+});
+
+// ---------- 초기 렌더 ----------
+renderSche();
+renderExp();
+
+// 서비스워커(오프라인 캐시 — 파일이 없으면 무시됨)
+if('serviceWorker' in navigator){
+  try{
+    var sw = "self.addEventListener('fetch',function(e){if(e.request.mode==='navigate'){e.respondWith(caches.match('index.html').then(function(r){return r||fetch(e.request)}))}else{e.respondWith(caches.match(e.request).then(function(r){return r||fetch(e.request)}))}});self.addEventListener('install',function(e){e.waitUntil(caches.open('osaka-v1').then(function(c){return c.addAll(['.','data.js'])}))});";
+    var blob = new Blob([sw],{type:'text/javascript'});
+    navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(function(){});
+  }catch(e){}
+}
+})();
+</script>
+</body>
+</html>
